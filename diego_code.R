@@ -1,11 +1,11 @@
-library(SuppDists) # required for JohnsonSB, I'm too lazy to write the formula
+library(SuppDists) # required for JohnsonSB, I'm too lazy to type the formula
 library(ExtDist)
 
 # this is the same method you tried
 
 likfun.JSB2a <- function(a, b, delta, gamma, size1) {
   
-  y <- dJohnsonSB_ab(dd, delta = delta, gamma = gamma, a = a, b = b) # this is parametrization with more explict link with location
+  y <- dJohnsonSB_ab(dd, delta = delta, gamma = gamma, a = a, b = b) # this is parametrization with more explicit link with location
                                                                       # epsilon = a, lambda = b - a
   -sum(dnbinom((CR*total.CR), mu = y, size = size1, log = TRUE))
 }
@@ -40,7 +40,7 @@ MLE.JSB2a1 <- mle2(likfun.JSB2a,
 
 
 gen1.JSB.pop <- function(t, L) {
-  M = 1 # factor used to scale to a total population size. In this case, it is 1
+  M = 1 # factor used to scale to a total population size. In this case, it's 1
   (pJohnsonSB(t, gamma = coef(MLE.JSB2a)[4], 
               delta = coef(MLE.JSB2a)[3], 
               lambda = coef(MLE.JSB2a)[2] - coef(MLE.JSB2a)[1], 
